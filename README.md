@@ -35,6 +35,7 @@ gh traffic --help
 | `--sort-by COL` | Sort the summary by `unique-views` or `unique-clones` |
 | `-j`, `--json` | Raw JSON instead of tables |
 | `-q`, `--quiet` | Suppress header rows |
+| `-V`, `--version` | Show the version |
 
 Section flags name exactly what is shown: `--clones` alone shows clones only, `--views --clones` shows both, and `--all` adds referrers.
 
@@ -45,6 +46,10 @@ With more than one repo, a summary table (one row per repo, 14-day totals) is pr
 Views count page loads by humans. Clones count `git clone`, which is dominated by CI runners, mirrors and package resolvers rather than people. A repo with 3 unique viewers and 200 unique cloners is being fetched by automation, not read.
 
 For longer-term tracking, run it on a schedule and append the `--json` output to a file — GitHub will not give you more than two weeks back.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## History
 

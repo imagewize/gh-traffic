@@ -9,6 +9,8 @@
 
 set -euo pipefail
 
+VERSION="1.1.0"
+
 # Default values
 JSON_OUTPUT=false
 QUIET=false
@@ -34,6 +36,7 @@ Usage:
 
 Options:
   -h, --help            Show this help message and exit
+  -V, --version         Show the version and exit
   -v, --views           Include page views (the default when no section flag is given)
   -c, --clones          Include clone counts (alone, clones only; add --views for both)
   -r, --referrers       Include the top referring sites
@@ -111,6 +114,10 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         -h|--help)
             display_help
+            ;;
+        -V|--version)
+            echo "gh traffic $VERSION"
+            exit 0
             ;;
         -v|--views)
             SHOW_VIEWS=true
