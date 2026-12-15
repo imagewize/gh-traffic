@@ -34,7 +34,8 @@ Usage:
 
 Options:
   -h, --help            Show this help message and exit
-  -c, --clones          Include clone counts alongside views
+  -v, --views           Include page views (the default when no section flag is given)
+  -c, --clones          Include clone counts (alone, clones only; add --views for both)
   -r, --referrers       Include the top referring sites
   -a, --all             Include every section (views, clones, referrers)
   -d, --days N          Limit day-series sections to the last N days (default: 14, max: 14)
@@ -49,7 +50,8 @@ Arguments:
 
 Sections:
   With no section flag, only views are shown — the same default this script has
-  always had. --clones, --referrers, and --all opt into the rest.
+  always had. Otherwise the section flags name exactly what is shown: --clones
+  alone shows clones only, --views --clones shows both, and --all adds referrers.
 
   When more than one repo is given, a summary table (one row per repo, 14-day
   totals) is printed first, sorted by unique views descending by default (unique
@@ -69,7 +71,10 @@ Examples:
   gh traffic --all imagewize/nynaeve imagewize/wp-ops
 
   # Views and clones for the last 7 days
-  gh traffic --clones --days 7 imagewize/nynaeve
+  gh traffic --views --clones --days 7 imagewize/nynaeve
+
+  # Clones only
+  gh traffic --clones imagewize/nynaeve
 
   # Machine-readable output
   gh traffic --all --json imagewize/nynaeve
@@ -106,6 +111,10 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         -h|--help)
             display_help
+            ;;
+        -v|--views)
+            SHOW_VIEWS=true
+            shift
             ;;
         -c|--clones)
             SHOW_CLONES=true
@@ -178,7 +187,8 @@ done
 
 # Views are the default section, but only when nothing else was asked for —
 # `--clones` alone means clones alone, the same way `--all` means all three.
-if [[ "$SHOW_CLONES" = false && "$SHOW_REFERRERS" = false ]]; then
+# `--views` is how to ask for views alongside another section.
+if [[ "$SHOW_VIEWS" = false && "$SHOW_CLONES" = false && "$SHOW_REFERRERS" = false ]]; then
     SHOW_VIEWS=true
 fi
 
