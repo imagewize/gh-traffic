@@ -17,7 +17,8 @@ Needs [`gh`](https://cli.github.com/) (authenticated) and [`jq`](https://jqlang.
 ```bash
 gh traffic imagewize/nynaeve                       # views (default)
 gh traffic --all imagewize/nynaeve imagewize/wp-ops
-gh traffic --clones --days 7 imagewize/nynaeve
+gh traffic --views --clones --days 7 imagewize/nynaeve
+gh traffic --clones imagewize/nynaeve              # clones only
 gh traffic --all --summary imagewize/nynaeve imagewize/wp-ops imagewize/aludra
 gh traffic --all --json imagewize/nynaeve          # machine-readable
 gh traffic --help
@@ -25,7 +26,8 @@ gh traffic --help
 
 | Flag | Effect |
 |------|--------|
-| `-c`, `--clones` | Include clone counts |
+| `-v`, `--views` | Include page views (the default when no section flag is given) |
+| `-c`, `--clones` | Include clone counts; on its own, clones only |
 | `-r`, `--referrers` | Include top referring sites |
 | `-a`, `--all` | Views, clones and referrers |
 | `-d`, `--days N` | Limit day-series sections to the last N days (max 14) |
@@ -33,6 +35,9 @@ gh traffic --help
 | `--sort-by COL` | Sort the summary by `unique-views` or `unique-clones` |
 | `-j`, `--json` | Raw JSON instead of tables |
 | `-q`, `--quiet` | Suppress header rows |
+| `-V`, `--version` | Show the version |
+
+Section flags name exactly what is shown: `--clones` alone shows clones only, `--views --clones` shows both, and `--all` adds referrers.
 
 With more than one repo, a summary table (one row per repo, 14-day totals) is printed first.
 
@@ -41,6 +46,10 @@ With more than one repo, a summary table (one row per repo, 14-day totals) is pr
 Views count page loads by humans. Clones count `git clone`, which is dominated by CI runners, mirrors and package resolvers rather than people. A repo with 3 unique viewers and 200 unique cloners is being fetched by automation, not read.
 
 For longer-term tracking, run it on a schedule and append the `--json` output to a file — GitHub will not give you more than two weeks back.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## History
 
