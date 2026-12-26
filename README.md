@@ -45,7 +45,7 @@ gh traffic -s -n 10 -o imagewize                 # top 10 instead
 
 Section flags name exactly what is shown: `--clones` alone shows clones only, `--views --clones` shows both, and `--all` adds referrers.
 
-`--owner` skips private repos, forks, archived repos and repos you can't push to (the traffic API would refuse them). Repos from all owners are pooled, sorted by last push and cut to `--limit`; repos you also name as arguments are always kept.
+`--owner` skips private repos, forks, archived repos and repos you can't push to (the traffic API would refuse them). Repos from all owners are pooled, sorted by last push and cut to `--limit`; repos you also name as arguments are always kept. When `--limit` leaves repos out, a notice on stderr says how many are shown and which limit shows them all.
 
 With more than one repo, a summary table (one row per repo, 14-day totals) is printed first.
 

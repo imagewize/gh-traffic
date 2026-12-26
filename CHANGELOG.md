@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **A notice when `--limit` leaves repos out**, such as `Showing 25 of 40 repos (--limit 25 keeps the most recently pushed); use --limit 40 to see all`. Before, a repo with traffic but no recent push was dropped silently. It goes to stderr, so piped tables and `--json` output are unchanged.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added
