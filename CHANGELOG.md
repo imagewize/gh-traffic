@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-26
+
+### Added
+
+- **A notice when `--limit` leaves repos out**, such as `Showing 25 of 40 repos (--limit 25 keeps the most recently pushed); use --limit 40 to see all`. Before, a repo with traffic but no recent push was dropped silently. It goes to stderr, so piped tables and `--json` output are unchanged.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added
@@ -27,6 +33,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 - First release as a GitHub CLI extension (`gh extension install imagewize/gh-traffic`), moved from `scripts/git/gh-traffic.sh` in [imagewize/wp-ops](https://github.com/imagewize/wp-ops) with the same arguments and flags: views, clones and referrers, `--days`, `--summary`, `--sort-by`, `--json` and `--quiet`.
 
+[1.3.0]: https://github.com/imagewize/gh-traffic/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/imagewize/gh-traffic/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/imagewize/gh-traffic/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/imagewize/gh-traffic/releases/tag/v1.0.0
